@@ -24,3 +24,15 @@ app.include_router(resume_router,prefix='/api/v1')
 @app.get('/')
 async def root():
     return {'message': 'Resume Skills API работает!'}
+
+@app.get('/health')
+async def health_check():
+    return {'status': 'ok'}
+
+if __name__ == '__main__':
+    uvicorn.run(
+        "api.main:app",
+        host=os.getenv('HOST', '0.0.0.0'),
+        port=int(os.getenv('API_PORT', '8000')),
+        reload=True
+    )
