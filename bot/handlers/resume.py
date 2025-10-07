@@ -11,3 +11,18 @@ async def resume(message: types.Message):
     """Обработчик команды /resume"""
     await message.reply('Отправте ваше резюме в формате PDF и DOC')
 
+@resume_router.message(F.document)
+async def resume(message: types.Message):
+    """Обработка документов"""
+    if not message.document:
+        return
+
+    file.name = message.document.file_name.lower()
+
+    #тот ли формат
+    if not (file_name.endswith('.pdf') or file_name.endswith('.docx')):
+        await message.reply('❌ Пожалуйста, отправьте файл в формате PDF или DOCX')
+        return
+
+    await message.reply('⏳ Обрабатываю ваш файл...')
+
