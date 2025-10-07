@@ -38,4 +38,13 @@ async def process_document(bot, document: Document) -> str:
         if text.startswith("Ошибка"):
             return f"❌ {text}"
 
-        #
+        #Отправка текста резюме пользователю
+
+        if len(text) > 4000
+            text = text[:4000] + "\n\n... (текст сокращен)"
+
+        return f"📄 Текст вашего резюме:\n\n{text}"
+    finally:
+
+        #удаление темп файла
+        safe_delete_file(temp_path)
