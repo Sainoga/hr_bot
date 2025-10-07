@@ -17,3 +17,16 @@ async def extract_text_from_pdf(file_path: str) -> str:
     except Exception as e:
         return f"Ошибка чтения PDF: {str(e)}"
 
+async def process_document(bot, document: Document) -> str:
+    """Основная функция обработки документа"""
+    file_name = document.file_name.lower()
+    file = await bot.get_file(document.file_id)
+    file_path = file.file_path
+
+    #временный файл
+    with tempfile.NamedTemporaryFile(delete=False, suffix=file_name) as temp_file:
+        await bot.download_file(file_path, temp_file.name)
+        temp_path = temp_file.name
+
+    try:
+        #извлечение
