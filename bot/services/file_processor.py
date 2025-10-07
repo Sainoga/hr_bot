@@ -30,3 +30,12 @@ async def process_document(bot, document: Document) -> str:
 
     try:
         #извлечение
+        if file_name.endswith(".pdf"):
+            text = await extract_text_from_pdf(temp_path)
+        else:
+            text = await extract_text_from_docx(temp_path)
+
+        if text.startswith("Ошибка"):
+            return f"❌ {text}"
+
+        #
