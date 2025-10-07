@@ -13,3 +13,5 @@ async def start_handler(message: types.Message):
     /resume - загрузить резюме (PDF/DOC)
     /search - найти вакансии
     """
+
+    await message.reply(welcome_text)
