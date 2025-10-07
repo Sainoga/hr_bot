@@ -26,3 +26,9 @@ async def resume(message: types.Message):
 
     await message.reply('⏳ Обрабатываю ваш файл...')
 
+    try:
+        #обработка дока
+        result = await process_document(message.bot, message.document)
+        await message.reply(result)
+    except Exception as e:
+        await message.reply(f"❌ Ошибка обработки файла: {str(e)}")
