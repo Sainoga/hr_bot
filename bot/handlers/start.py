@@ -3,15 +3,14 @@ from aiogram.filters import Command
 
 start_router = Router()
 
-@start_router.message(Command("start")
+@start_router.message(Command("start"))
 async def start_handler(message: types.Message):
     """Обработчик команды /start"""
     welcome_text = """
-    HR Assistant Bot
-    
-Команды:
-    /resume - загрузить резюме (PDF/DOC)
-    /search - найти вакансии
-    """
+🤖 HR Assistant Bot
 
-    await message.reply(welcome_text)
+Команды:
+/resume - загрузить резюме (PDF/DOCX)
+/search - найти вакансии
+    """
+    await message.answer(welcome_text)
