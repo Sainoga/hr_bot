@@ -19,3 +19,15 @@ async def search_handler(message: types.Message):
 
     responce = "🎯 Найденные вакансии:\n\n" + "\n\n".join(vacancies)
     await message.reply(responce, reply_markup=keyboard)
+
+
+async def apply_handler(callback: types.CallbackQuery):
+    """Обработка отклика на вакансию"""
+    vacancy_id = callback.data.split("_")[1]
+    await callback.message.answer(f"📝 Заявка на вакансию {vacancy_id} отправлена!")
+
+@search_router.callback_query(F.data.startswith("details_"))
+async def details_handler(callback: types.CallbackQuery):
+    """Подробности о вакансии"""
+    vacancy_id = callback.data.split("_")[1]
+    await callback.message.answer(f"📋 Детали вакансии {vacancy_id}:\n\nОписание временно недоступно")
